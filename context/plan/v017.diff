@@ -1,0 +1,95 @@
+--- plan/v016.md	2026-11-22 17:47:07.270113234 +1100
++++ plan/v017.md	2026-11-29 17:47:23.687437441 +1100
+@@ -1,9 +1,9 @@
+-# Learning Plan — v016
++# Learning Plan — v017
+ 
+-- **Written:** 2026-11-22 (AEST)
++- **Written:** 2026-11-29 (AEST)
+ - **Owner:** Curriculum (reports to Mentor)
+-- **Prior:** v015
+-- **Status:** active — FDE 11-stage map as syllabus spine; cycle 1 (stages 1–3) **closed** Fri 2026-11-20; cycle 2 = stages 4–5
++- **Prior:** v016
++- **Status:** active — FDE 11-stage map as syllabus spine; cycle 1 (stages 1–3) **closed** Fri 2026-11-20; cycle 2 = stages 4–5, stage 4 week 2 next
+ - **Trigger:** standing Sunday 18:00 AEST rewrite (no two-run Mentor gap)
+ 
+ ## Syllabus spine (Lucas, 2026-09-12)
+@@ -28,7 +28,7 @@
+ 
+ ## Rationale
+ 
+-Standing Sunday rewrite, and the one v015 committed to: Stage 3's hard-capped week 10 (Mon 2026-11-16 → Fri 2026-11-20) has ended, so this version closes cycle 1 and decides what opens next. Inputs are unchanged since v015 — competencies.md evidence/targets are as Lucas wrote them on 2026-09-07, `/workspace/captures` holds only the historical Reddit run `20260906T231515Z`, and `signals.md` is still that single run with Mentor's fresh Scout run pending (`today.md` 2026-11-20) — so no Mentor-flagged gap has persisted across two runs and nothing is reshaped on demand grounds. Mentor's last pick (Fri 2026-11-20, `prod-ship`) again records neither the authenticated API boundary nor a standing baseline as done, and Lucas has recorded no completion for the Stage 1 pack, Stage 2 pack, decision record or baseline. As v015 promised, there is **no week 11**: cycle 1 closes with an explicit debt ledger, and cycle 2 opens on **stage 4 (Data Pipeline) then stage 5 (Model Configuration)**, Mon 2026-11-23 → Fri 2026-12-18. Rather than a cycle reset that would re-run stages 1–3 on the same calendar pattern that produced ten weeks without a recorded artifact, v016 makes the debt payable *inside* the new build: the stage 4 pipeline must ingest from the stage-1 use case's sources and serve retrieval from **one deployed, reachable endpoint behind one auth check**, so a working stage 4 artifact also clears the Stage 3 baseline and `api-auth` debt. Each week opens with a short Monday evidence check (≤30 min, not a full day) where Lucas records what exists; Curriculum still invents no completions. Study stays at 30% (retrieval/chunking patterns in week 1, model access/selection in week 3) and build at 70% inside stages 4–5.
++Standing Sunday rewrite at the end of cycle 2's first week. Inputs are unchanged since v016: competencies.md evidence/targets are still as Lucas wrote them on 2026-09-07, `/workspace/captures` holds only the historical Reddit run `20260906T231515Z`, and `signals.md` is still that single run with Mentor's fresh Scout run pending (`today.md` 2026-11-27), so no Mentor-flagged gap has persisted across two runs and nothing is reshaped on demand grounds. Stage 4 week 1 (Mon 2026-11-23 → Fri 2026-11-27) is calendar-done: Mentor held `context-eng` on the Wed–Fri ingest/chunk/store slice through Friday, but no ingested source set, deployed endpoint or Friday run log has been recorded, and no cycle-1 debt item was recorded at the Monday evidence check. v016 deliberately refused the overflow-week pattern that stretched Stage 3 from 6 to 10 weeks, so v017 adds **no week 2b and no new calendar**: cycle 2 still closes Fri 2026-12-18. Instead week 2 (Mon 2026-11-30 → Fri 2026-12-04) is re-cut as a **gated, all-build week**: a ≤30 min Monday evidence check, then a hard two-day cap (Mon–Tue) to stand up the week-1 slice in its smallest form — one source set ingested, chunked, stored and retrievable from one deployed single-region endpoint — then Wed–Thu adds the legacy-style source (`legacy-data`) and Fri adds the one auth check plus the first run log (`api-auth` debt). If the week-1 slice is already standing, Mon–Tue go straight to the legacy source. Study stays inside the 30% cap (week 1 used its study days; week 3's model-access study is unchanged) and build stays ≥70%. Curriculum invents no completions; the fastest way to make the plan reflect reality is for Lucas to tell Mentor what actually exists.
+ 
+ **Deliberately not covering this cycle:** orchestration, security/guardrails, evaluation, LLMOps, deployment/lifecycle, adoption/hand-off (stages 6–11). No re-run of stages 1–3 as their own weeks — their unfinished artifacts are carried as debt and closed either by Lucas recording them or inside the stage 4–5 build. Deep `enterprise-auth` (SSO/OIDC/SAML) waits for stage 7; one simple auth check on the endpoint is enough here. Interview-only drills without a stage artifact are out.
+ 
+@@ -43,7 +43,8 @@
+ 5. Each new version goes to Mentor and Herald.
+ 6. Evidence and targets are Lucas-only — never invent or overwrite scores.
+ 7. Gap rewrites: when a Mentor-flagged gap in `signals.md` persists across two runs; Sunday 18:00 AEST rewrite regardless. (Analyst is retired.)
+-8. Debt rule (new): cycle-1 debt is closed by Lucas recording it, or by the stage 4–5 artifact running on a deployed, authenticated endpoint. No stage is reopened as its own calendar week.
++8. Debt rule: cycle-1 debt is closed by Lucas recording it, or by the stage 4–5 artifact running on a deployed, authenticated endpoint. No stage is reopened as its own calendar week.
++9. No-overflow rule (new): a week that ends without its artifact recorded is not extended; the next week opens with a hard-capped catch-up slice inside its own dates, and the cycle close date does not move.
+ 
+ ## Score convention (floored)
+ 
+@@ -58,7 +59,7 @@
+ 
+ Cycle-1 IDs not carried as primaries (`cust-discovery`, `ambiguity-decomp`, `scope-write`, `exec-comm`, `compliance-deploy`) are unchanged in competencies.md and reappear at stages 7 and 11.
+ 
+-## Cycle 1 close-out — debt ledger (as of 2026-11-22 AEST)
++## Cycle 1 close-out — debt ledger (as of 2026-11-29 AEST — unchanged, nothing recorded)
+ 
+ | artifact | stage | calendar | recorded status | how it closes |
+ |----------|-------|----------|-----------------|---------------|
+@@ -90,8 +91,8 @@
+ 
+ | week | calendar (AEST) | focus | primary id |
+ |------|-----------------|-------|------------|
+-| 1 | Mon 2026-11-23 → Fri 2026-11-27 | Mon: ≤30 min evidence check (record what exists from cycle 1). Mon–Tue: study open (retrieval/chunking/storage). Wed–Fri: ingest + chunk + store one source set; serve retrieval from the smallest single-region endpoint | `context-eng` → `cloud-deploy` (debt) |
+-| 2 | Mon 2026-11-30 → Fri 2026-12-04 | Add one legacy-style source; add one auth check on the endpoint; Fri run log | `legacy-data` → `api-auth` (debt) |
++| 1 | Mon 2026-11-23 → Fri 2026-11-27 | **calendar done — no artifact recorded.** Mon evidence check, Mon–Tue study, Wed–Fri ingest/chunk/store on `context-eng` (Mentor held it all three days) | `context-eng` → `cloud-deploy` (debt) |
++| 2 | Mon 2026-11-30 → Fri 2026-12-04 | **Gated, all build.** Mon: ≤30 min evidence check. Mon–Tue (hard cap 2 days): if not standing, stand up the week-1 slice in smallest form — one source set ingested, chunked, stored, retrievable from one deployed single-region endpoint; if standing, skip to the legacy source. Wed–Thu: add one legacy-style source (DB export / CSV / legacy API). Fri: one auth check on the endpoint + first run log | `context-eng` (Mon–Tue gate) → `legacy-data` → `api-auth` (debt) |
+ 
+ ### Stage 5 — Model Configuration (BUILD)
+ 
+@@ -108,18 +109,18 @@
+ | 3 | Mon 2026-12-07 → Fri 2026-12-11 | Mon–Tue: study open (model access/selection, prompt patterns). Wed–Fri: wire model to retrieval; selection note | `llm-integrate` |
+ | 4 | Mon 2026-12-14 → Fri 2026-12-18 | Prompt/context template versioned; inference params recorded; keep endpoint up; Fri run log + cycle 2 close | `context-eng` → `prod-ship` |
+ 
+-Sequencing guide only — Mentor still picks one target per day and may reorder on evidence. Split check: 3 study days of 20 (15%) plus targeted reading when a build step blocks, capped at 30%; build ≥70%. **Cycle 2 closes Fri 2026-12-18**; the rewrite on Sun 2026-12-20 plans the holiday break and cycle 3.
++Sequencing guide only — Mentor still picks one target per day and may reorder on evidence. Split check: study days sit in weeks 1 and 3 only; week 2 is all build; total 3 study days of 20 (15%) plus targeted reading when a build step blocks, capped at 30%; build ≥70%. **Cycle 2 closes Fri 2026-12-18**; the rewrite on Sun 2026-12-20 plans the holiday break and cycle 3.
+ 
+ ### Cycle history
+ 
+ | cycle | calendar (AEST) | stages | status |
+ |-------|-----------------|--------|--------|
+ | 1 | Mon 2026-09-14 → Fri 2026-11-20 (weeks 1–10) | 1–3 | **closed** — calendar complete; no artifact completion recorded; debt ledger above |
+-| 2 | Mon 2026-11-23 → Fri 2026-12-18 (weeks 1–4) | 4–5 | **active** — opens Mon 2026-11-23 |
++| 2 | Mon 2026-11-23 → Fri 2026-12-18 (weeks 1–4) | 4–5 | **active** — week 1 calendar done (no artifact recorded); week 2 opens Mon 2026-11-30 gated; close date unchanged |
+ 
+ ## Mentor flags caveat
+ 
+-Current `signals.md` still reflects a single historical Reddit scoring run (pre-Mentor ownership, `20260906T231515Z`); Mentor's 2026-11-20 `today.md` says a fresh Scout run is still pending. Persistence rewrite still waits for a **second confirming Mentor run** against the same gap. One-run flags remain: `api-auth`, `cust-discovery`, `ambiguity-decomp`, `exec-comm`, `legacy-data`. Cycle 2 directly works `legacy-data` and `api-auth`. Sunday 18:00 AEST rewrite remains standing.
++Current `signals.md` still reflects a single historical Reddit scoring run (pre-Mentor ownership, `20260906T231515Z`); Mentor's 2026-11-27 `today.md` says a fresh Scout run is still pending. Persistence rewrite still waits for a **second confirming Mentor run** against the same gap. One-run flags remain: `api-auth`, `cust-discovery`, `ambiguity-decomp`, `exec-comm`, `legacy-data`. Cycle 2 directly works `legacy-data` and `api-auth`. Sunday 18:00 AEST rewrite remains standing.
+ 
+ ## Later cycles (stages 6–11)
+ 
+@@ -136,11 +137,10 @@
+ 
+ Also deferred as standalone P0s unless a later stage pulls them in: `prod-lang`, `codebase-debug`, deep `enterprise-auth` (until stage 7), `eval-design` / `agent-orch` (until stages 6–8), `prod-ownership` as its own arc (until stages 9–10).
+ 
+-## Diff vs v015
++## Diff vs v016
+ 
+-- Standing Sunday rewrite; no priority reshape on demand grounds (no two-run Mentor gap; Scout run still pending per Mentor 2026-11-20)
+-- Stage 3 week 10 marked done; **cycle 1 (stages 1–3) closed** Fri 2026-11-20 with no artifact completion recorded; no week 11
+-- Added a cycle-1 **debt ledger** (Stage 1 pack, Stage 2 pack, decision record, baseline, auth boundary, run log) and debt rule 8: debt closes by Lucas recording it or inside the stage 4–5 build on a deployed, authenticated endpoint
+-- **Cycle 2 opened: stage 4 Data Pipeline (weeks 1–2, Mon 2026-11-23 → Fri 2026-12-04) then stage 5 Model Configuration (weeks 3–4, Mon 2026-12-07 → Fri 2026-12-18)**
+-- Score table now: `context-eng` 3→5, `legacy-data` 1→4, `llm-integrate` 2→5 (floored), plus `cloud-deploy` / `prod-ship` / `api-auth` as debt; no scores changed in competencies.md
+-- 30/70 split now held inside stages 4–5; Monday evidence check capped at 30 min; Later cycles now stages 6–11
++- Standing Sunday rewrite; no priority reshape on demand grounds (no two-run Mentor gap; Scout run still pending per Mentor 2026-11-27)
++- Stage 4 week 1 marked **calendar done — no artifact recorded** (no ingested source set, deployed endpoint, run log or debt item recorded)
++- **Week 2 (Mon 2026-11-30 → Fri 2026-12-04) re-cut as a gated, all-build week:** Mon–Tue hard-capped catch-up on the week-1 slice (skip if standing) → Wed–Thu `legacy-data` source → Fri auth check + first run log
++- New rule 9 (no-overflow): weeks are not extended; cycle 2 close stays Fri 2026-12-18; stage 5 weeks 3–4 unchanged
++- Debt ledger, score table and 30/70 split unchanged; no scores changed in competencies.md
