@@ -1,14 +1,16 @@
 # Today's single target
 # Owner: Mentor. One target only. Not a plan version.
 
-- **date**: 2026-12-01 (Sydney) — cycle 2, stage 4 week 2, day 2 (plan v017)
+- **date**: 2026-12-02 (Sydney) — cycle 2, stage 4 week 2, day 3 (plan v017)
 - **stage**: 4 — Data Pipeline (plan v017), week 2
-- **competency**: `context-eng`
+- **competency**: `legacy-data`
 - **lane**: build
-- **from plan**: v017 week 2 Mon–Tue (hard cap) stand up the week-1 slice in its smallest form — one source set ingested, chunked, stored, retrievable from one deployed single-region endpoint; skip to the legacy source only if already standing
-- **calendar**: Mon ≤30 min evidence check, then Mon–Tue gate on the week-1 slice; Wed–Thu `legacy-data`; Fri `api-auth` debt + first run log. Week is all build. `legacy-data` and `api-auth` are not today's target.
-- **work**: Stand up one source set ingested, chunked, stored and retrievable from one deployed single-region endpoint. If that slice is already standing, go to the legacy source instead — nothing recorded as of this morning (today.md 30 Nov; no later artifact). `cloud-deploy` / `legacy-data` / `api-auth` remain debt or later-week work, not a second target.
-- **why**: Stayed — Tuesday is still inside week 2's gated Mon–Tue catch-up, and no ingested source set or deployed endpoint has been recorded
-- **diagram archetype**: `architecture` — ingest, chunk, store, and the smallest single-region retrieval endpoint
-- **sources**: pending — historical Reddit run 20260906T231515Z has no `context-eng` signal; fresh Scout run still pending
-- **deferred tagged here**: none (deferred/context-eng.md is empty)
+- **from plan**: v017 week 2 Wed–Thu: add one legacy-style source (DB export / CSV / legacy API)
+- **calendar**: Mon ≤30 min evidence check, then Mon–Tue gate on the week-1 slice; Wed–Thu `legacy-data`; Fri `api-auth` debt + first run log. Week is all build. `context-eng` and `api-auth` are not today's target.
+- **work**: Add one legacy-style source (DB export, CSV, or legacy API) into the pipeline. The week-1 slice (one source set ingested, chunked, stored, retrievable from one deployed single-region endpoint) was still unrecorded after the Mon–Tue hard cap; do not extend that catch-up. `cloud-deploy` / `context-eng` / `api-auth` remain debt or adjacent work, not a second target.
+- **why**: Moved — Wednesday opens week 2's Wed–Thu `legacy-data` window after the hard-capped Mon–Tue `context-eng` catch-up
+- **diagram archetype**: `architecture` — the legacy-style source into ingest, chunk, store, and the retrieval endpoint
+- **sources**: historical Reddit run 20260906T231515Z — capture 13 (demand 4), capture 03 (demand 3); third pending (only two `legacy-data` items in that run). Fresh Scout run still pending.
+  - https://www.reddit.com/r/cscareerquestions/comments/1sywo5n/what_is_the_role_of_an_implementation_engineer/
+  - https://www.reddit.com/r/cscareerquestions/comments/1vxnrie/forward_deployed_engineer_roles_seem_like_a_scam/
+- **deferred tagged here**: none (deferred/legacy-data.md is empty)
